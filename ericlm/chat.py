@@ -13,7 +13,7 @@ from .tokens import END_ID, encode_turn, load_tokenizer
 ROOT = Path(__file__).resolve().parent.parent
 BOLD, DIM, CYAN, GREEN, RESET = "\033[1m", "\033[2m", "\033[36m", "\033[32m", "\033[0m"
 HELP = f"""{DIM}commands: /reset  clear the conversation
-          /temp N  set temperature (0 = deterministic, default 0.7)
+          /temp N  set temperature (0 = deterministic, default 0.5)
           /help    show this
           /quit    exit{RESET}"""
 
@@ -50,7 +50,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("prompt", nargs="*", help="ask one question and exit (omit for interactive chat)")
     ap.add_argument("--model-dir", type=Path, default=ROOT / "model")
-    ap.add_argument("--temperature", type=float, default=0.7)
+    ap.add_argument("--temperature", type=float, default=0.5)
     ap.add_argument("--top-k", type=int, default=40)
     ap.add_argument("--max-tokens", type=int, default=160)
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available()
@@ -91,7 +91,7 @@ def main():
                 args.temperature = float(msg.split()[1])
                 print(f"{DIM}temperature = {args.temperature}{RESET}")
             except (IndexError, ValueError):
-                print(f"{DIM}usage: /temp 0.7{RESET}")
+                print(f"{DIM}usage: /temp 0.5{RESET}")
             continue
         history += encode_turn(tok, msg)
         sys.stdout.write(f"{GREEN}{BOLD}ericlm ›{RESET} ")

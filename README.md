@@ -12,6 +12,12 @@ EricLM is a 14M-parameter transformer trained for an hour on a MacBook. It write
 Wikipedia-flavoured English and knows its own name, but it is roughly 10,000x smaller than
 ChatGPT or Claude: expect confident nonsense, not correct answers.
 
+```
+you › What is a dog?
+ericlm › A dog is a dog. It is usually used for dogs that are trained in pots. They have
+different types of dog.
+```
+
 ## Chat
 
 Trained weights are included in `model/`, so this works straight after cloning:
@@ -62,7 +68,8 @@ Stack Exchange pairs use the question title and the accepted answer.
 | Corpus | 185,200 Wikipedia intros + 9,903 Stack Exchange Q&A pairs = 29M tokens |
 | Model | 13.9M parameters |
 | Hardware | Apple M4, 16 GB |
-| Time | 60 minutes |
+| Time | 60 minutes (4,000 steps, about 2.2 passes over the data) |
+| Validation loss | 3.23 (perplexity about 25) |
 
 ## Data and licensing
 
