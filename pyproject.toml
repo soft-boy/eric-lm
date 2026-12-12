@@ -1,0 +1,23 @@
+[project]
+name = "ericlm"
+version = "0.1.0"
+description = "EricLM: a small GPT trained from scratch on scraped web text, with a chat CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.3",
+    "tokenizers>=0.19",
+    "requests>=2.31",
+    "numpy>=1.26",
+    "mwparserfromhell>=0.7.2",
+]
+
+[project.scripts]
+ericlm = "ericlm.chat:main"
+ericlm-scrape = "ericlm.scrape:main"
+ericlm-prepare = "ericlm.prepare:main"
+ericlm-train = "ericlm.train:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
